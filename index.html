@@ -476,47 +476,135 @@ draw()
 })();
 </script>
 <style>
-#access{width:min(425px,94vw);background:#faf9f5;padding:30px;border-radius:22px;box-shadow:0 24px 100px #0003;text-align:center}
-#access::backdrop{background:#12100966;backdrop-filter:blur(8px)}
-#access[open]{animation:mark .22s ease-out}
-#access .xclose{position:absolute;top:8px;right:9px;font-size:20px}
-#access h2{font-size:35px;margin:20px 0 8px;line-height:1.04}
-#access p{font-size:15px;line-height:1.45;margin:12px auto 20px}
-#access a,#access .primary{display:block;font-weight:700;border-radius:12px;text-decoration:none;padding:15px 4px;font-size:16px}
-#access a{background:#111;color:white;margin-bottom:9px}
-#access small{display:block;margin:16px auto 0;line-height:1.5}
-#access .ticket{font:700 15px monospace;letter-spacing:-.04em;border-bottom:1px dashed #aaa;padding:8px 0 17px}
+#entry,#pack{padding:0;border:0;background:#fffef9;color:#141418;width:min(460px,94vw);max-height:94dvh;border-radius:22px;box-shadow:0 20px 80px #15142339;scrollbar-width:thin}
+#entry::backdrop,#pack::backdrop{background:#15182057;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+#entry[open],#pack[open]{animation:arrive .36s ease-out}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}}
+#entry .scene{display:block;width:100%;height:auto}
+#entry .inside,#pack .inside{padding:24px 28px;text-align:left}
+#entry h2,#pack h2{font-size:clamp(28px,4vw,36px);line-height:1.04;letter-spacing:-.07em;margin:16px 0 10px;font-weight:800}
+#entry p,#pack p{margin:8px 0 18px;font-size:15px;line-height:1.45;color:#474749}
+#entry .act,#pack .act{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#111;color:white;gap:8px;padding:15px;border-radius:12px;width:100%;font-size:16px;font-weight:700}
+#entry .primary{padding:15px;margin-top:10px;font-size:16px}
+#entry .steps{font:700 11px monospace;letter-spacing:.08em;display:flex;align-items:center;gap:6px;color:#163af3}
+.steps i{width:34px;height:4px;background:var(--b);border-radius:8px}.steps i:first-child{margin-left:auto}
+#entry .note{font-size:12px;text-align:center;margin:14px 0 0;color:#6b6b70}
+#entry #skip{display:block;margin:6px auto 0;color:#444;text-decoration:underline;text-underline-offset:3px}
+#entry input{margin:10px 0 0;font-size:16px;padding:13px}
+#entry #bad{font-size:13px;color:#aa2614;margin-top:6px}
+#entry .peek{background:#f3f2ea;border-radius:12px;padding:12px 14px;margin:12px 0 16px;font-size:14px;line-height:1.55}
+#entry .peek b{display:block}
+#entry .peek span{color:#555;font-size:13px}
+#entry:has(#second:not([hidden])) .scene{display:none}
+#pack{width:min(640px,95vw)}
+#pack details{border-top:1px dashed #bbb;padding:15px 0;line-height:1.45}#pack summary{cursor:pointer;font-weight:700;font-size:18px}
+#pack section{margin:10px 0;background:#f4f3ef;border-radius:12px;padding:13px;font-size:14px}
+#pack section button{display:block;color:var(--b);padding:6px 0 0;font-weight:700}
+#pack a{color:var(--b)}#pack .row button{padding:8px}
+.symbol{vertical-align:-.14em;width:1.05em;height:1.05em;pointer-events:none}
+#kitLink{font-weight:700;color:var(--b);font-size:14px}
+#ny27 .ny27-year{background:#1438ed;color:#fff}
+#strand{pointer-events:none;position:absolute;top:-3.7cqw;left:0;width:100%;z-index:2;overflow:visible}
+#strand .light{animation:twink 2s ease-in-out infinite alternate}
+@keyframes twink{to{opacity:.52}}
+@media(max-width:540px){header nav button,header #kitLink{font-size:clamp(10px,2.95vw,12px);padding:8px 5px}header nav{flex-wrap:nowrap;white-space:nowrap}header{height:auto;min-height:90px}#entry .inside,#pack .inside{padding:19px}#entry p{font-size:14px}#entry .act,#entry .primary{font-size:15px;padding:13px}#kitLink{font-size:12px}nav{gap:1px}}
+@media(max-height:650px){#entry .scene{display:none}}
+@media(prefers-reduced-motion:reduce){#strand .light,#entry[open],#pack[open]{animation:none}}
 </style>
-<dialog id="access" aria-labelledby="gateTitle"><button class="xclose" aria-label="Close" onclick="this.parentNode.close()">×</button>
-<div class="ticket">WHYPAY / $0 ACCESS</div>
-<h2 id="gateTitle">Unlock the <em>$0</em> store</h2>
-<p>Follow Soft Agency on X to explore free tools and build your own list of swaps.</p>
-<a href="https://x.com/softagencyxyz" target="_blank" rel="noopener noreferrer">Follow @softagencyxyz ↗</a>
+<dialog id="entry" aria-labelledby="gatehead">
+<svg class="scene" viewBox="0 0 460 154" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081e9b"/><stop offset="1" stop-color="#214fff"/></linearGradient>
+<linearGradient id="parcel"><stop stop-color="#f53934"/><stop offset="1" stop-color="#b20b22"/></linearGradient>
+<g id="tree"><path d="M0 -88L-21 -48H-13L-31 -23H-19L-40 5H40L19 -23H31L13 -48H21Z" fill="#061952"/><path d="M0 -88L-14 -61L0 -66L9 -59Z M-13 -48L-25 -32L-9 -39L3 -35Z M19 -23L35 -2L14 -13L2 -7Z" fill="#e1edff"/></g>
+<path id="spark" fill="#fff" d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H460V154H0Z"/>
+<g id="skyflakes" fill="white"></g>
+<use href="#spark" x="125" y="52"/><use href="#spark" x="309" y="30"/><use href="#spark" x="384" y="64"/>
+<path fill="#88a9ff" d="M0 98Q70 83 178 119Q314 143 460 87V154H0Z"/>
+<use href="#tree" transform="translate(40 135) scale(1.25)"/><use href="#tree" transform="translate(88 138) scale(.74)"/><use href="#tree" transform="translate(413 129) scale(1.13)"/><use href="#tree" transform="translate(363 136) scale(.66)"/>
+<path fill="#fffef9" d="M0 116Q65 144 177 126Q274 113 348 131Q395 138 460 110V154H0Z"/>
+<ellipse cx="227" cy="142" rx="98" ry="7" fill="#e7edff"/>
+<g transform="translate(162 22) rotate(-8 70 65)">
+<rect x="15" y="26" width="104" height="96" rx="24" fill="#081432"/>
+<path d="M42 43Q38 36 48 40L101 71Q104 76 85 81L95 99L79 107L67 87Q46 105 46 95Z" fill="white"/>
+<g fill="#081432"><ellipse cx="60" cy="72" rx="4" ry="8"/><ellipse cx="72" cy="69" rx="4" ry="8"/></g>
+<path d="M11 45Q32 -11 71 1Q94 5 124 31L100 25L112 44Z" fill="#fa342f"/><path d="M14 43Q57 28 111 42" stroke="#fff" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="127" cy="32" r="10" fill="#fff"/>
+</g>
+<g transform="translate(268 96)"><rect y="9" width="55" height="39" rx="4" fill="url(#parcel)"/><rect x="-3" y="4" width="61" height="13" rx="3" fill="#ff4939"/><path d="M27 48V4" stroke="#ffda59" stroke-width="9"/><path d="M27 4C-8 -14 27 -21 27 4C27 -21 62 -14 27 4" stroke="#ffda59" stroke-width="5" fill="none"/></g>
+</svg>
+<div class="inside">
+<div class="steps"><span id="stepName">2027 EDITION / 01 OF 02</span><i></i><i id="progress2" style="background:#dededb"></i></div>
+<div id="first"><h2 id="gatehead">Start 2027 with a <em>$0</em> software bill</h2>
+<p>Follow Soft Agency on X to unlock 50 free tools and build a replacement plan for the apps you pay for.</p>
+<a class="act" href="https://x.com/softagencyxyz" rel="noopener noreferrer" target="_blank">Follow @softagencyxyz ↗</a>
 <button id="acceptFollow" class="primary">I’m following →</button>
-<small>We take your word for it. No X login here.<br>Saved in this browser.</small></dialog>
+<p class="note">On the honor system. No sign-in here.</p></div>
+<div id="second" hidden><h2 id="bonushead">Get the <em>$0</em> Creator Kit</h2>
+<p>6 step-by-step workflows. 18 copy-ready prompts. Download the whole kit and keep it.</p>
+<div class="peek"><b>Turn 1 interview into 3 short clips</b><span>Whisper → ChatGPT → DaVinci Resolve</span><br><span>Plus thumbnails, voice cleanup, slides, landing pages and launch posts.</span></div>
+<p id="guide">On X, open our post and tap Share → Copy link. Paste it below. No repost needed.</p>
+<a id="postBtn" class="act" target="_blank" rel="noopener noreferrer">Open our X post ↗</a>
+<input id="postLink" inputmode="url" autocomplete="off" placeholder="https://x.com/softagencyxyz/status/…" aria-label="Soft Agency post link">
+<div id="bad" role="alert"></div>
+<button class="primary" id="unlock">Unlock all 6 workflows →</button>
+<button id="skip">Skip and enter the store</button></div>
+</div></dialog>
+<dialog id="pack"><div class="inside"><div class="row"><b>SOFT AGENCY / 2027</b><button onclick="this.closest('dialog').close()">Close ×</button></div><h2>The $0 Creator Kit</h2><p>Replace the brackets with your material. Check licenses and usage caps before publishing.</p><button class="act" id="downloadKit">Download all 18 prompts ↓</button><div id="recipes"></div></div></dialog>
 <script>
 (()=>{
-const key='whypay.follow.softagencyxyz.v1',dialog=document.getElementById('access')
-let ok=false,pending=null
-function allowed(){try{if(localStorage.getItem(key)==='yes')ok=true}catch{}return ok}
-function openGate(fn){if(allowed())return fn();pending=fn;if(!dialog.open)dialog.showModal()}
-document.getElementById('acceptFollow').onclick=()=>{
- ok=true;try{localStorage.setItem(key,'yes')}catch{}
- const action=pending;pending=null;dialog.close();action?.()
+const LAUNCH_POST = "";
+const $=id=>document.getElementById(id),entry=$('entry'),pack=$('pack'),key='whypay.follow.softagencyxyz.v1',bonus='whypay.kit.2027'
+const read=k=>{try{return localStorage.getItem(k)==='yes'}catch{return false}},write=k=>{try{localStorage.setItem(k,'yes')}catch{}}
+let followed=read(key),full=read(bonus)
+let kits=[
+['Turn 1 interview into 3 short clips','Whisper|ChatGPT|DaVinci Resolve','Transcribe your recording locally with timestamps. Pick three moments, then edit each into a vertical timeline. Check captions against the recording.','From [timestamped transcript], select three self-contained moments under 40 seconds. Give exact start and end times, the opening quote and why it works. Never invent missing times.','Make a cut sheet for [selected moment]. Keep the speaker’s meaning intact. Show cuts, pauses to keep and one visual insert per beat.','Split [verbatim transcript] into two-line captions, 32 characters per line. Flag names and numbers for review.'],
+['Design a thumbnail','ChatGPT|Photopea','Choose a single frame you own. In Photopea, crop to 1280 × 720, add one headline and check it at 160 px wide.','Write 8 thumbnail headlines under four words for [video]. Each must add information absent from [title].','For [headline] and [frame description], specify one crop, subject position, negative space and two contrasting colors with hex codes.','Review [thumbnail] at phone size. Identify the first element you see and suggest one edit to improve headline contrast.'],
+['Clean up a voice recording','Audacity|ChatGPT','Keep the original. In Audacity, test noise reduction on a copy of 15 seconds, then compare at equal volume before exporting WAV.','Given [noise description], list likely causes and one reversible Audacity test per cause. State when to re-record.','Create an edit checklist from [timestamped notes], marking interruptions, clipping and distracting gaps. Preserve intentional pauses.','Compare [A/B listening notes]. Decide which version keeps consonants clearer and list any remaining issues before export.'],
+['Pitch in five slides','ChatGPT|LibreOffice','Build one slide per claim in Impress. Replace missing evidence before exporting a PDF.','Turn [brief] into five slide titles for [buyer]. Cover problem, cost, approach, evidence and next step. Flag unsupported claims.','For [outline], suggest one visual and at most 18 words of body copy for each slide. Use only supplied numbers.','Act as [buyer]. Identify the weakest slide in [deck text] and rewrite it to answer your hardest objection.'],
+['Build a landing page','Penpot|ChatGPT','Wireframe the mobile page in Penpot. Generate a standalone HTML file and open it locally at 390 px and desktop width.','For [product] aimed at [audience], write one headline, one concrete use case and a two-word CTA. Avoid invented testimonials.','Turn [copy and wireframe] into accessible single-file HTML and CSS. No dependencies or tracking. Include keyboard focus and reduced motion.','Inspect [HTML] for overflow, contrast, keyboard traps and broken links. Return the smallest patch for each problem.'],
+['Launch on X','ChatGPT|Canva Free','Draft from actual product footage. Export a cover with free assets and preview the post on a phone.','Write three opening lines for [product] based on [verified outcome]. Use different angles and no unverified numbers.','Create a 10-second screen recording plan for [feature]. Give exact cursor actions and what changes on screen every two seconds.','Cut [post] to 220 characters. Preserve the strongest proof, one link and any limitations. Strip generic hype.']
+]
+let tools=new Map(Object.values(opts).flat().map(x=>[x[0],x[1]]))
+const kitBtn=document.createElement('button');kitBtn.id='kitLink';kitBtn.textContent='Creator Kit';document.querySelector('nav').append(kitBtn)
+const rows=kits.map(([name,apps,steps,...prompts],i)=>{
+let d=document.createElement('details');d.open=i===0;d.innerHTML='<summary>'+name+'</summary><p>'+apps.split('|').map(n=>'<a target="_blank" rel="noopener" href="https://'+tools.get(n)+'">'+n+'</a>').join(' · ')+'</p>'+steps
+prompts.forEach(p=>{let s=document.createElement('section'),b=document.createElement('button');s.textContent=p;b.textContent='Copy prompt';b.onclick=async()=>{try{await navigator.clipboard.writeText(p);b.textContent='Copied'}catch{let t=document.createElement('textarea');t.value=p;s.replaceChildren(t);t.select()}};s.append(b);d.append(s)})
+$('recipes').append(d);return [name,...apps.split('|').map(n=>n+' https://'+tools.get(n)),steps,...prompts.map((p,j)=>(j+1)+'. '+p)].join('\n')
+})
+$('downloadKit').onclick=()=>{let a=document.createElement('a');a.download='WhyPay-Creator-Kit.txt';a.href=URL.createObjectURL(new Blob(['WHYPAY / CREATOR KIT\n\n'+rows.join('\n\n')],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const postID=url=>{try{let u=new URL(url);if(u.protocol!=='https:'||! /^(www\.)?(x\.com|twitter\.com)$/.test(u.hostname))return '';return u.pathname.match(/^\/softagencyxyz\/status\/(\d{10,22})\/?$/i)?.[1]||''}catch{return ''}}
+const live=!!postID(LAUNCH_POST)
+function second(){
+ $('first').hidden=true;$('second').hidden=false;entry.setAttribute('aria-labelledby','bonushead');$('stepName').textContent='OPTIONAL BONUS / 02 OF 02';$('progress2').style.background='var(--b)'
+ if(!entry.open)entry.showModal();entry.scrollTop=0
 }
-dialog.onclose=()=>{if(!dialog.open)pending=null}
-for(const id of ['freebtn','plan','go','more']){
-const button=document.getElementById(id)
-button.addEventListener('click',e=>{if(allowed())return;e.preventDefault();e.stopImmediatePropagation();openGate(()=>button.click())},true)
+if(!live){
+ $('guide').textContent='Early access gift. Get the full kit before our launch post goes live.'
+ $('postBtn').remove();$('postLink').remove()
+}else $('postBtn').href=LAUNCH_POST
+function enter(){entry.close();if(live)write('whypay.seen.'+postID(LAUNCH_POST))}
+$('skip').onclick=enter
+$('unlock').onclick=()=>{
+ if(live&&postID($('postLink').value.trim())!==postID(LAUNCH_POST)){$('bad').textContent='Paste the link to the Soft Agency post above.';return}
+ full=true;if(live)write(bonus);enter();pack.showModal()
 }
-const editApp=edit,selectTag=pick
-edit=(i)=>openGate(()=>editApp(i))
-pick=(o)=>openGate(()=>selectTag(o))
-document.getElementById('tabs').addEventListener('click',e=>{
-const button=e.target.closest('button')
-if(!button||allowed()||!button.textContent.includes('All apps'))return
-e.stopImmediatePropagation();openGate(()=>button.click())
-},true)
+$('acceptFollow').onclick=()=>{followed=true;write(key);second()}
+entry.oncancel=e=>{if(!followed)e.preventDefault();else enter()}
+kitBtn.onclick=()=>full||!live?pack.showModal():second()
+if(!followed)entry.showModal()
+else if(live&&!full&&!read('whypay.seen.'+postID(LAUNCH_POST)))second()
+const paths={'→':'M3 12H21M14 5L21 12L14 19','↗':'M5 19L19 5M6 5H19V18','↓':'M12 3V21M5 14L12 21L19 14','↑':'M12 21V3M5 10L12 3L19 10','←':'M21 12H3M10 5L3 12L10 19','✓':'M3 12L9 18L21 5','✎':'M4 20L5 15L17 3L21 7L9 19Z M14 6L18 10','×':'M5 5L19 19M19 5L5 19','✕':'M5 5L19 19M19 5L5 19'}
+function icons(n){
+ if(n.nodeType===3&&n.parentElement&&!n.parentElement.closest('style,script,svg,textarea,pre,#out')&&/[→↗↓↑←✓✎×✕]/.test(n.data)){
+ let parts=n.data.split(/([→↗↓↑←✓✎×✕])/).map(c=>{if(!Object.hasOwn(paths,c))return c;let v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox','0 0 24 24');v.setAttribute('class','symbol');v.setAttribute('aria-hidden','true');v.innerHTML='<path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="'+paths[c]+'"/>';return v});n.replaceWith(...parts)
+ }else if(n.nodeType===1&&!n.matches('svg,style,script,pre'))Array.from(n.childNodes).forEach(icons)
+}
+icons(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(icons))).observe(document.body,{childList:true,subtree:true})
+$('skyflakes').innerHTML=Array.from({length:54},(_,i)=>'<circle cx="'+(i*137%460)+'" cy="'+(i*53%119)+'" r="'+(i%3*.45+.6)+'"/>').join('')
+$('stage').insertAdjacentHTML('beforeend','<svg id="strand" viewBox="0 0 700 40" aria-hidden="true"><path d="M0 5 Q87 33 175 5 T350 5 Q437 33 525 5 T700 5" stroke="#38433f" fill="none" stroke-width="1.5"/>'+Array.from({length:24},(_,i)=>{let x=(i+.5)*700/24,t=x%175/175,y=5+56*t*(1-t)*(Math.floor(x/175)%2?-1:1),c=['#e44132','#f3ac24','#13806b','#1d4cec'][i%4];return '<g transform="translate('+x+' '+y+')"><rect x="-2.6" width="5.2" height="6" rx="1" fill="#222"/><g class="light" style="animation-delay:-'+i*.62+'s"><circle cy="10" r="10" fill="'+c+'" opacity=".14"/><ellipse cy="10" rx="4" ry="6" fill="'+c+'"/><ellipse cx="-1" cy="8" rx="1" ry="2" fill="white"/></g></g>'}).join('')+'</svg>')
 })()
 </script>
 </html>
