@@ -539,9 +539,9 @@ body:has(dialog[open]){overflow:hidden}
 <div class="steps"><span id="stepName">2027 EDITION / 01 OF 02</span><i></i><i id="progress2" style="background:#dededb"></i></div>
 <div id="first"><h2 id="gatehead">Start 2027 with a <em>$0</em> software bill</h2>
 <p>Follow Soft Agency on X to unlock 50 free tools and build a replacement plan for the apps you pay for.</p>
-<a class="act" href="https://x.com/softagencyxyz" rel="noopener noreferrer" target="_blank">Follow @softagencyxyz ↗</a>
-<button id="acceptFollow" class="primary">I’m following →</button>
-<p class="note">On the honor system. No sign-in here.</p></div>
+<a class="act" href="https://x.com/softagencyxyz" rel="noopener noreferrer" target="_blank" id="xFollow"><svg aria-hidden="true" fill="currentColor" width="19" height="19" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span>Follow @softagencyxyz</span> ↗</a>
+<button id="acceptFollow" hidden class="primary">I’m already following →</button>
+<p class="note">Open our X profile, then come back to confirm.</p></div>
 <div id="second" hidden><h2 id="bonushead">Get the <em>$0</em> Creator Kit</h2>
 <p>6 step-by-step workflows. 18 copy-ready prompts. Download the whole kit and keep it.</p>
 <div class="peek"><b>Turn 1 interview into 3 short clips</b><span>Whisper → ChatGPT → DaVinci Resolve</span><br><span>Plus thumbnails, voice cleanup, slides, landing pages and launch posts.</span></div>
@@ -591,7 +591,7 @@ $('unlock').onclick=()=>{
  if(live&&postID($('postLink').value.trim())!==postID(LAUNCH_POST)){$('bad').textContent='Paste the link to the Soft Agency post above.';return}
  full=true;if(live)write(bonus);enter();pack.showModal()
 }
-$('acceptFollow').onclick=()=>{followed=true;write(key);second()}
+$('acceptFollow').onclick=()=>{if($('acceptFollow').hidden)return;followed=true;write(key);second()}
 entry.oncancel=e=>{if(!followed)e.preventDefault();else enter()}
 kitBtn.onclick=()=>full||!live?pack.showModal():second()
 if(!followed)entry.showModal()
@@ -607,4 +607,19 @@ $('skyflakes').innerHTML=Array.from({length:54},(_,i)=>'<circle cx="'+(i*137%460
 $('stage').insertAdjacentHTML('beforeend','<svg id="strand" viewBox="0 0 700 40" aria-hidden="true"><path d="M0 5 Q87 33 175 5 T350 5 Q437 33 525 5 T700 5" stroke="#38433f" fill="none" stroke-width="1.5"/>'+Array.from({length:24},(_,i)=>{let x=(i+.5)*700/24,t=x%175/175,y=5+56*t*(1-t)*(Math.floor(x/175)%2?-1:1),c=['#e44132','#f3ac24','#13806b','#1d4cec'][i%4];return '<g transform="translate('+x+' '+y+')"><rect x="-2.6" width="5.2" height="6" rx="1" fill="#222"/><g class="light" style="animation-delay:-'+i*.62+'s"><circle cy="10" r="10" fill="'+c+'" opacity=".14"/><ellipse cy="10" rx="4" ry="6" fill="'+c+'"/><ellipse cx="-1" cy="8" rx="1" ry="2" fill="white"/></g></g>'}).join('')+'</svg>')
 })()
 </script>
-</html>
+<style>
+#entry #xFollow{position:relative;display:grid;grid-template-columns:24px 1fr 24px;align-items:center;text-align:center;padding:0 18px;height:56px;gap:4px;font-size:clamp(14px,4vw,16px);border:1px solid #050505;background:linear-gradient(180deg,#222326,#0c0c0e);border-radius:15px;box-shadow:inset 0 1px #ffffff38,0 2px 2px #12131b18,0 6px 12px #11111d14;transition:box-shadow .2s,transform .2s}
+#xFollow .symbol{justify-self:end;opacity:.85;transition:transform .2s}
+#entry #acceptFollow{background:transparent;color:#3f4149;font-size:14px;padding:12px;margin:6px 0 0;transition:color .2s,background .2s}
+#entry #acceptFollow:hover{background:#eeefef;color:#141418}
+#entry #first .note{margin-top:5px}
+#entry #acceptFollow.ready{background:#123bfc;color:white;font-size:16px;margin-top:12px;padding:15px;border-radius:15px}
+#entry #xFollow:focus-visible,#entry #acceptFollow:focus-visible{outline:3px solid #8096fe;outline-offset:3px}
+@media(hover:hover){#entry #xFollow:hover{transform:translateY(-2px);box-shadow:inset 0 1px #ffffff38,0 8px 17px #11111d29}#xFollow:hover .symbol{transform:translate(2px,-2px)}}
+#entry #xFollow:active{transform:scale(.98);box-shadow:none}
+@media(prefers-reduced-motion:reduce){#entry #xFollow,#xFollow .symbol,#entry #acceptFollow{transition:none}}
+</style><script>
+document.getElementById('xFollow').addEventListener('click',()=>{
+const c=document.getElementById('acceptFollow');c.hidden=false;c.classList.add('ready');document.querySelector('#first .note').textContent='On the honor system. No sign-in here.';c.textContent='I’m following · Continue →'
+})
+</script></html>
