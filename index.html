@@ -475,4 +475,48 @@ draw()
  set(saved!=='off');
 })();
 </script>
+<style>
+#access{width:min(425px,94vw);background:#faf9f5;padding:30px;border-radius:22px;box-shadow:0 24px 100px #0003;text-align:center}
+#access::backdrop{background:#12100966;backdrop-filter:blur(8px)}
+#access[open]{animation:mark .22s ease-out}
+#access .xclose{position:absolute;top:8px;right:9px;font-size:20px}
+#access h2{font-size:35px;margin:20px 0 8px;line-height:1.04}
+#access p{font-size:15px;line-height:1.45;margin:12px auto 20px}
+#access a,#access .primary{display:block;font-weight:700;border-radius:12px;text-decoration:none;padding:15px 4px;font-size:16px}
+#access a{background:#111;color:white;margin-bottom:9px}
+#access small{display:block;margin:16px auto 0;line-height:1.5}
+#access .ticket{font:700 15px monospace;letter-spacing:-.04em;border-bottom:1px dashed #aaa;padding:8px 0 17px}
+</style>
+<dialog id="access" aria-labelledby="gateTitle"><button class="xclose" aria-label="Close" onclick="this.parentNode.close()">×</button>
+<div class="ticket">WHYPAY / $0 ACCESS</div>
+<h2 id="gateTitle">Unlock the <em>$0</em> store</h2>
+<p>Follow Soft Agency on X to explore free tools and build your own list of swaps.</p>
+<a href="https://x.com/softagencyxyz" target="_blank" rel="noopener noreferrer">Follow @softagencyxyz ↗</a>
+<button id="acceptFollow" class="primary">I’m following →</button>
+<small>We take your word for it. No X login here.<br>Saved in this browser.</small></dialog>
+<script>
+(()=>{
+const key='whypay.follow.softagencyxyz.v1',dialog=document.getElementById('access')
+let ok=false,pending=null
+function allowed(){try{if(localStorage.getItem(key)==='yes')ok=true}catch{}return ok}
+function openGate(fn){if(allowed())return fn();pending=fn;if(!dialog.open)dialog.showModal()}
+document.getElementById('acceptFollow').onclick=()=>{
+ ok=true;try{localStorage.setItem(key,'yes')}catch{}
+ const action=pending;pending=null;dialog.close();action?.()
+}
+dialog.onclose=()=>{if(!dialog.open)pending=null}
+for(const id of ['freebtn','plan','go','more']){
+const button=document.getElementById(id)
+button.addEventListener('click',e=>{if(allowed())return;e.preventDefault();e.stopImmediatePropagation();openGate(()=>button.click())},true)
+}
+const editApp=edit,selectTag=pick
+edit=(i)=>openGate(()=>editApp(i))
+pick=(o)=>openGate(()=>selectTag(o))
+document.getElementById('tabs').addEventListener('click',e=>{
+const button=e.target.closest('button')
+if(!button||allowed()||!button.textContent.includes('All apps'))return
+e.stopImmediatePropagation();openGate(()=>button.click())
+},true)
+})()
+</script>
 </html>
