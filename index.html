@@ -586,13 +586,13 @@ if(!live){
  $('postBtn').remove();$('postLink').remove()
 }else $('postBtn').href=LAUNCH_POST
 function enter(){entry.close();if(live)write('whypay.seen.'+postID(LAUNCH_POST))}
-$('skip').onclick=enter
+$('skip').onclick=()=>{whyEvent('skip-bonus','Skip bonus');enter()}
 $('unlock').onclick=()=>{
  if(live&&postID($('postLink').value.trim())!==postID(LAUNCH_POST)){$('bad').textContent='Paste the link to the Soft Agency post above.';return}
- full=true;if(live)write(bonus);enter();pack.showModal()
+ full=true;if(live){write(bonus);whyEvent('copylink-bonus','Valid post link accepted')}enter();pack.showModal()
 }
-$('acceptFollow').onclick=()=>{if($('acceptFollow').hidden)return;followed=true;write(key);second()}
-entry.oncancel=e=>{if(!followed)e.preventDefault();else enter()}
+$('acceptFollow').onclick=()=>{if($('acceptFollow').hidden)return;followed=true;write(key);whyEvent('follow-confirmed','Self-reported follow');second()}
+entry.oncancel=e=>{if(!followed)e.preventDefault();else{whyEvent('skip-bonus','Skip bonus');enter()}}
 kitBtn.onclick=()=>full||!live?pack.showModal():second()
 if(!followed)entry.showModal()
 else if(live&&!full&&!read('whypay.seen.'+postID(LAUNCH_POST)))second()
@@ -622,4 +622,24 @@ $('stage').insertAdjacentHTML('beforeend','<svg id="strand" viewBox="0 0 700 40"
 document.getElementById('xFollow').addEventListener('click',()=>{
 const c=document.getElementById('acceptFollow');c.hidden=false;c.classList.add('ready');document.querySelector('#first .note').textContent='On the honor system. No sign-in here.';c.textContent='I’m following · Continue →'
 })
-</script></html>
+</script><script>
+function whyEvent(path,title){
+ try{
+ const payload={path,title,event:true}
+ if(window.goatcounter?.count) window.goatcounter.count(payload)
+ else if(whyQueue.length<40) whyQueue.push(payload)
+ }catch{}
+}
+const whyQueue=[]
+function flushWhy(){
+ while(whyQueue.length){const evt=whyQueue.shift();try{window.goatcounter.count(evt)}catch{}}
+}
+for(const [id,path,title] of [
+ ['xFollow','follow-click','Follow link from entry'],
+ ['follow','follow-header','Follow link from header'],
+ ['postBtn','open-post','Open launch post'],
+ ['downloadKit','kit-download','Download Creator Kit']
+])document.getElementById(id)?.addEventListener('click',()=>whyEvent(path,title))
+</script>
+<script data-goatcounter="https://whypay.goatcounter.com/count" async onload="flushWhy()" src="https://gc.zgo.at/count.js"></script>
+</html>
