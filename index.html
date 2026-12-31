@@ -40,6 +40,47 @@ h1{font-size:min(5.43vw,90px);letter-spacing:-.083em}#sub{color:#393834;margin:1
 @media(max-width:700px){header{flex-wrap:wrap;height:90px;padding:7px 3%}nav{width:100%;order:4;justify-content:center}header strong{font-size:18px}main{display:block;padding:22px 4%}h1{font-size:8.6vw}#sub{font-size:15px}#tabs{margin-bottom:26px}#tabs button{font-size:3vw;padding:6px 1%}#stage{height:75vw}.charm{width:15cqw}#bin{width:43%;left:28.5%}.slot{height:155px}.mouth{margin-top:-70px}.paper{font-size:17px}aside{margin-top:32px}.year{font-size:1.3em}#follow{font-size:11px}}
 }
 </style>
+<style id="ny27-style">
+#ny27{--ny-muted:#68655e;height:34px;border-bottom:1px solid #dedbd3;background:#faf9f5;color:#393834;font-size:12px;font-weight:500;line-height:1;letter-spacing:-.015em}
+#ny27 .ny27-inner{height:100%;padding:0 3%;display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:nowrap}
+#ny27 .ny27-msg,#ny27 .ny27-right{display:flex;align-items:center;min-width:0}
+#ny27 .ny27-msg{gap:10px}
+#ny27 .ny27-right{gap:14px;flex:none}
+#ny27 .ny27-year{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:30px;background:#101010;color:#fff;font-size:11px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+#ny27 .ny27-copy b{font-weight:600;color:var(--b)}
+#ny27 .ny27-short{display:none}
+#ny27 .ny27-timer{display:inline-flex;align-items:center;gap:6px;color:var(--ny-muted)}
+#ny27 #ny27-count{font:600 12px 'Courier New',monospace;letter-spacing:-.02em;color:#10100f;font-variant-numeric:tabular-nums}
+#ny27 .ny27-sep{width:1px;height:14px;background:#d8d5cc;display:block}
+#ny27 #ny27-snow{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:82px;height:24px;padding:0 7px;border:1px solid #dededb;border-radius:30px;background:#fffdfa;color:#393834;font-size:11px;font-weight:500;line-height:1}
+#ny27 #ny27-snow:hover{background:#efede6;border-color:#bdbbb5}
+#ny27 #ny27-snow:focus-visible{outline:2px solid var(--b);outline-offset:1px}
+#ny27 #ny27-snow svg{display:block;width:29px;height:14px;flex:none}
+#ny27 #ny27-snow[aria-pressed="false"]{color:#77746d;background:transparent}
+#ny27 #ny27-snow[aria-pressed="false"] svg{opacity:.4}
+#ny27-flakes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10;display:block}
+#ny27-flakes[hidden]{display:none}
+@media(max-width:700px){
+ #ny27{height:32px;font-size:12px}
+ #ny27 .ny27-inner{padding:0 3%;gap:8px}
+ #ny27 .ny27-msg{gap:7px}
+ #ny27 .ny27-right{gap:8px}
+ #ny27 .ny27-long,#ny27 .ny27-timer-label,#ny27 .ny27-sep{display:none}
+ #ny27 .ny27-short{display:inline}
+ #ny27 .ny27-year{height:19px;padding:0 7px}
+ #ny27 #ny27-count{font-size:11px}
+ #ny27 #ny27-snow{width:43px;height:28px;padding:0;border-radius:30px}
+ #ny27 .ny27-snow-label{display:none}
+}
+@media(max-width:350px){
+ #ny27{font-size:11px}
+ #ny27 .ny27-inner{gap:5px;padding:0 8px}
+ #ny27 .ny27-msg{gap:5px}
+}
+@media print{#ny27,#ny27-flakes{display:none!important}}
+</style>
+<div id="ny27" aria-label="New Year 2027" role="region"><div class="ny27-inner"><div class="ny27-msg"><span class="ny27-year">2027</span><span class="ny27-copy ny27-long">New year, fewer subscriptions. Build your <b>$0</b> software stack.</span><span class="ny27-copy ny27-short"><b>$0</b> software stack</span></div><div class="ny27-right"><span class="ny27-timer"><span class="ny27-timer-label" id="ny27-label">New Year in</span><span id="ny27-count">Happy New Year</span></span><span class="ny27-sep" aria-hidden="true"></span><button type="button" id="ny27-snow" aria-pressed="false" aria-label="Toggle snowfall" title="Toggle snowfall"><svg width="29" height="14" viewBox="0 0 29 14" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5.00 8.00L5.00 4.40M5.00 5.95L3.98 5.03M5.00 5.95L6.02 5.03M5.00 8.00L8.12 6.20M6.78 6.97L7.06 5.64M6.78 6.97L8.08 7.40M5.00 8.00L8.12 9.80M6.78 9.03L8.08 8.60M6.78 9.03L7.06 10.36M5.00 8.00L5.00 11.60M5.00 10.05L6.02 10.97M5.00 10.05L3.98 10.97M5.00 8.00L1.88 9.80M3.22 9.03L2.94 10.36M3.22 9.03L1.92 8.60M5.00 8.00L1.88 6.20M3.22 6.97L1.92 7.40M3.22 6.97L2.94 5.64M14.50 6.00L14.50 1.20M14.50 3.26L13.14 2.04M14.50 3.26L15.86 2.04M14.50 6.00L18.66 3.60M16.87 4.63L17.25 2.85M16.87 4.63L18.60 5.20M14.50 6.00L18.66 8.40M16.87 7.37L18.60 6.80M16.87 7.37L17.25 9.15M14.50 6.00L14.50 10.80M14.50 8.74L15.86 9.96M14.50 8.74L13.14 9.96M14.50 6.00L10.34 8.40M12.13 7.37L11.75 9.15M12.13 7.37L10.40 6.80M14.50 6.00L10.34 3.60M12.13 4.63L10.40 5.20M12.13 4.63L11.75 2.85M24.50 8.50L24.50 5.20M24.50 6.62L23.57 5.78M24.50 6.62L25.43 5.78M24.50 8.50L27.36 6.85M26.13 7.56L26.39 6.33M26.13 7.56L27.32 7.95M24.50 8.50L27.36 10.15M26.13 9.44L27.32 9.05M26.13 9.44L26.39 10.67M24.50 8.50L24.50 11.80M24.50 10.38L25.43 11.22M24.50 10.38L23.57 11.22M24.50 8.50L21.64 10.15M22.87 9.44L22.61 10.67M22.87 9.44L21.68 9.05M24.50 8.50L21.64 6.85M22.87 7.56L21.68 7.95M22.87 7.56L22.61 6.33"/></svg><span class="ny27-snow-label" id="ny27-snow-label">Snow off</span></button></div></div></div>
+<canvas id="ny27-flakes" width="1" height="1" aria-hidden="true" hidden></canvas>
 <header><strong><svg width="37" height="38" viewBox="0 0 42 42"><path d="M4 5Q3 2 7 4L34 20Q36 23 25 25L30 33L22 38L17 29Q6 39 6 32Z"/><g fill="white"><ellipse cx="14" cy="21" rx="3" ry="5"/><ellipse cx="22" cy="19" rx="3" ry="5"/></g><path stroke="black" stroke-width="3" d="M15 17V21M23 15V19"/></svg>Soft Agency</strong><nav><button id=browse class=on>Store</button><button id=freebtn>Free tools</button><button id=plan>My swaps</button></nav><a id=follow href="https://x.com/softagencyxyz" target=_blank rel=noopener>Follow on X ↗</a><select aria-label=Currency id=currency><option>USD</option><option>EUR</option><option>GBP</option></select></header>
 <main><section><h1>The <em>$0</em> Software Store</h1><p id=sub></p><div id=listing><div id=tabs></div><div id=stage><div id=rail></div><div id=hooks></div>
 <div id=bin><svg viewBox="0 0 320 158"><defs>
@@ -332,4 +373,106 @@ strip.onpointerup=e=>{let dist=e.clientY-pull;pull=null;paper.style.transform=''
 strip.onclick=e=>{if(!e.detail)exportPlan()}
 
 draw()
-</script></html>
+</script><script id="ny27-script">
+(()=>{
+ const count=document.getElementById('ny27-count');
+ const label=document.getElementById('ny27-label');
+ const target=new Date(2027,0,1,0,0,0,0).getTime();
+ const pad=n=>String(n).padStart(2,'0');
+ let timer;
+ function update(){
+   const left=Math.ceil((target-Date.now())/1000);
+   if(left<=0){
+     label.hidden=true;
+     label.style.display='none';
+     count.textContent='Happy New Year';
+     clearInterval(timer);
+     return;
+   }
+   const days=Math.floor(left/86400),h=Math.floor(left%86400/3600),m=Math.floor(left%3600/60),sec=left%60;
+   count.textContent=(days?days+'d ':'')+pad(h)+':'+pad(m)+':'+pad(sec);
+ }
+ update();
+ if(Date.now()<target)timer=setInterval(update,1000);
+
+ const canvas=document.getElementById('ny27-flakes');
+ const button=document.getElementById('ny27-snow');
+ const snowLabel=document.getElementById('ny27-snow-label');
+ const ctx=canvas.getContext('2d');
+ if(!ctx){button.hidden=true;return;}
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let enabled=false,frame=0,last=0,w=0,h=0,flakes=[];
+ let saved=null;
+ try{saved=localStorage.getItem('soft.snow2027')}catch{}
+
+ function resize(){
+   w=window.innerWidth;h=window.innerHeight;
+   const dpr=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   const n=w<=700?16:34;
+   flakes=Array.from({length:n},(_,i)=>({
+     x:Math.random()*w,y:Math.random()*h,
+     r:1.1+Math.random()*1.7,
+     v:13+Math.random()*23,
+     phase:Math.random()*Math.PI*2,
+     drift:5+Math.random()*11,
+     crystal:i%4===0
+   }));
+ }
+ function drawSnow(t){
+   frame=0;
+   if(!enabled||document.hidden)return;
+   const dt=last?Math.min((t-last)/1000,.05):0;
+   last=t;
+   ctx.clearRect(0,0,w,h);
+   for(const f of flakes){
+     f.y+=f.v*dt;
+     f.phase+=dt*.65;
+     let x=f.x+Math.sin(f.phase)*f.drift;
+     if(f.y>h+8){f.y=-8;f.x=Math.random()*w;x=f.x;}
+     if(f.crystal){
+       const r=f.r+1.2;
+       ctx.strokeStyle='rgba(105,111,128,.32)';ctx.lineWidth=.8;
+       ctx.beginPath();
+       for(let k=0;k<3;k++){
+         const a=k*Math.PI/3+f.phase*.12;
+         const dx=Math.cos(a)*r,dy=Math.sin(a)*r;
+         ctx.moveTo(x-dx,f.y-dy);ctx.lineTo(x+dx,f.y+dy);
+       }
+       ctx.stroke();
+     }else{
+       ctx.fillStyle='rgba(112,111,105,.25)';
+       ctx.beginPath();ctx.arc(x,f.y,f.r,0,Math.PI*2);ctx.fill();
+     }
+   }
+   frame=requestAnimationFrame(drawSnow);
+ }
+ function sync(){
+   if(frame)cancelAnimationFrame(frame);
+   frame=0;last=0;
+   if(enabled&&!document.hidden)frame=requestAnimationFrame(drawSnow);
+ }
+ function set(on){
+   enabled=on&&!motion.matches;
+   canvas.hidden=!enabled;
+   button.setAttribute('aria-pressed',String(enabled));
+   button.disabled=motion.matches;
+   snowLabel.textContent=enabled?'Snow on':'Snow off';
+   button.title=motion.matches?'Snowfall disabled for reduced motion':enabled?'Turn snowfall off':'Turn snowfall on';
+   button.setAttribute('aria-label',button.title);
+   if(enabled)resize();
+   else ctx.clearRect(0,0,w,h);
+   sync();
+ }
+ button.addEventListener('click',()=>{
+   set(!enabled);
+   saved=enabled?'on':'off';try{localStorage.setItem('soft.snow2027',saved)}catch{}
+ });
+ motion.addEventListener('change',()=>set(saved!=='off'));
+ window.addEventListener('resize',()=>{if(enabled)resize()},{passive:true});
+ document.addEventListener('visibilitychange',()=>{sync();if(!document.hidden)update()});
+ set(saved!=='off');
+})();
+</script>
+</html>
