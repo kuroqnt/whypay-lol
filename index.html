@@ -537,23 +537,38 @@ body:has(dialog[open]){overflow:hidden}
 </svg>
 <div class="inside">
 <div class="steps"><span id="stepName">2027 EDITION / 01 OF 02</span><i></i><i id="progress2" style="background:#dededb"></i></div>
-<div id="first"><h2 id="gatehead">Start 2027 with a <em>$0</em> software bill</h2>
-<p>Follow Soft Agency on X to unlock 50 free tools and build a replacement plan for the apps you pay for.</p>
+<div id="first"><h2 id="gatehead">What could you <em>stop paying for?</em></h2>
+<div class="sample">
+<div><span>Claude Pro</span><s>$240</s></div>
+<div><span>Adobe Photoshop</span><s>$276</s></div>
+<div><span>Spotify Premium</span><s>$156</s></div>
+<div><strong>Yearly bill</strong><strong>$672 → <em>$0</em></strong></div>
+</div>
+<small class="fineprint">Example with free swaps. Ads and usage limits may apply.</small>
+<p>Follow Soft Agency on X to compare 250 apps and find free tools that fit your needs.</p>
 <a class="act" href="https://x.com/softagencyxyz" rel="noopener noreferrer" target="_blank" id="xFollow"><svg aria-hidden="true" fill="currentColor" width="19" height="19" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span>Follow @softagencyxyz</span> ↗</a>
 <button id="acceptFollow" hidden class="primary">I’m already following →</button>
-<p class="note">Open our X profile, then come back to confirm.</p></div>
-<div id="second" hidden><h2 id="bonushead">Get the <em>$0</em> Creator Kit</h2>
-<p>6 step-by-step workflows. 18 copy-ready prompts. Download the whole kit and keep it.</p>
-<div class="peek"><b>Turn 1 interview into 3 short clips</b><span>Whisper → ChatGPT → DaVinci Resolve</span><br><span>Plus thumbnails, voice cleanup, slides, landing pages and launch posts.</span></div>
-<p id="guide">On X, open our post and tap Share → Copy link. Paste it below. No repost needed.</p>
-<a id="postBtn" class="act" target="_blank" rel="noopener noreferrer">Open our X post ↗</a>
-<input id="postLink" inputmode="url" autocomplete="off" placeholder="https://x.com/softagencyxyz/status/…" aria-label="Soft Agency post link">
+<p class="note">Already follow us? Open the profile and return here.</p></div>
+<div id="second" hidden><h2 id="bonushead">12 swaps to <em>keep</em></h2>
+<p>Get the cheat sheet with links, free plan limits and a checklist for switching.</p>
+<div class="peek"><b>Photoshop → Photopea</b><span>Browser editor with ads. Test your PSD layers first.</span><hr><b>+ 11 more swaps &amp; 18 creator prompts</b></div>
+<p id="guide">On our X post, tap <b>Share → Copy link</b>, then paste it here. No repost needed.</p>
+<a id="postBtn" class="act" target="_blank" rel="noopener noreferrer">Open the WhyPay post ↗</a>
+<input id="postLink" inputmode="url" autocomplete="off" placeholder="Paste the X post link" enterkeyhint="done" aria-label="Soft Agency post link">
 <div id="bad" role="alert"></div>
-<button class="primary" id="unlock">Unlock all 6 workflows →</button>
+<button class="primary" id="unlock">Get the cheat sheet + Creator Kit →</button>
 <button id="skip">Skip and enter the store</button></div>
 </div></dialog>
-<dialog id="pack"><div class="inside"><div class="row"><b>SOFT AGENCY / 2027</b><button onclick="this.closest('dialog').close()">Close ×</button></div><h2>The $0 Creator Kit</h2><p>Replace the brackets with your material. Check licenses and usage caps before publishing.</p><button class="act" id="downloadKit">Download all 18 prompts ↓</button><div id="recipes"></div></div></dialog>
-<script>
+<dialog id="pack"><div class="inside"><div class="row"><b>SOFT AGENCY / 2027</b><button onclick="this.closest('dialog').close()">Close ×</button></div><h2>Your $0 toolkit</h2><p>Replace the brackets with your material. Check licenses and usage caps before publishing.</p><button class="act" id="downloadKit">Download 12 swaps + 18 prompts ↓</button><div id="swapsheet"></div><div id="recipes"></div></div></dialog>
+<script>const whyQueue=[];function whyEvent(path,title){
+ try{
+ const payload={path,title,event:true}
+ if(window.goatcounter?.count) window.goatcounter.count(payload)
+ else if(whyQueue.length<40) whyQueue.push(payload)
+ }catch{}
+}
+
+</script><script>
 (()=>{
 const LAUNCH_POST = "https://x.com/softagencyxyz/status/2138636781801369731";
 const $=id=>document.getElementById(id),entry=$('entry'),pack=$('pack'),key='whypay.follow.softagencyxyz.v1',bonus='whypay.kit.2027'
@@ -569,17 +584,46 @@ let kits=[
 ]
 let tools=new Map(Object.values(opts).flat().map(x=>[x[0],x[1]]))
 const kitBtn=document.createElement('button');kitBtn.id='kitLink';kitBtn.textContent='Creator Kit';document.querySelector('nav').append(kitBtn)
+const sheet=[
+ ['Claude Pro','Claude','Try your longest everyday prompt. Usage limits vary.'],
+ ['Adobe Photoshop','Photopea','Open a layered PSD and export it. Ads and differences in effects.'],
+ ['Spotify Premium','Spotify Free','Try a playlist on your phone. Expect ads and playback restrictions.'],
+ ['ChatGPT Plus','ChatGPT','Try a typical file and prompt. Message and tool limits apply.'],
+ ['Illustrator','Inkscape','Test an SVG export. Check print colors with your printer.'],
+ ['Premiere Pro','DaVinci Resolve','Export one minute of your footage. Check codecs and Studio-only effects.'],
+ ['Lightroom','darktable','Develop a RAW image. Keep the original catalog and presets.'],
+ ['Figma','Penpot','Rebuild a component and check team sharing. Self-hosting needs infrastructure.'],
+ ['Microsoft 365','LibreOffice','Open your most complex spreadsheet and test macros before switching.'],
+ ['Notion','Joplin','Try a notebook export. Bring your own sync. Databases need a separate solution.'],
+ ['Zoom','Jitsi Meet','Run a short call with a guest. Hosting may require login.'],
+ ['Audition','Audacity','Edit a short recording. Check plugin support and keep original sessions.']
+]
+let sheetText='12 FREE SWAPS • WHYPAY.LOL\nBack up your files, try one real task and check licensing before cancelling.\n'
+let sheetPanel=document.createElement('details')
+sheetPanel.open=true
+sheetPanel.innerHTML='<summary>12 swaps · links &amp; limits</summary>'
+for (let [paid,free,limit] of sheet){
+ const link='https://'+tools.get(free)
+ let section=document.createElement('section')
+ section.innerHTML='<b>'+paid+' → <a target="_blank" rel="noopener noreferrer" href="'+link+'">'+free+' ↗</a></b><br>'+limit
+ sheetPanel.append(section)
+ sheetText+='\n'+paid+' → '+free+'\n'+link+'\n'+limit+'\n'
+}
+$('swapsheet').append(sheetPanel)
 const rows=kits.map(([name,apps,steps,...prompts],i)=>{
 let d=document.createElement('details');d.open=i===0;d.innerHTML='<summary>'+name+'</summary><p>'+apps.split('|').map(n=>'<a target="_blank" rel="noopener" href="https://'+tools.get(n)+'">'+n+'</a>').join(' · ')+'</p>'+steps
 prompts.forEach(p=>{let s=document.createElement('section'),b=document.createElement('button');s.textContent=p;b.textContent='Copy prompt';b.onclick=async()=>{try{await navigator.clipboard.writeText(p);b.textContent='Copied'}catch{let t=document.createElement('textarea');t.value=p;s.replaceChildren(t);t.select()}};s.append(b);d.append(s)})
 $('recipes').append(d);return [name,...apps.split('|').map(n=>n+' https://'+tools.get(n)),steps,...prompts.map((p,j)=>(j+1)+'. '+p)].join('\n')
 })
-$('downloadKit').onclick=()=>{let a=document.createElement('a');a.download='WhyPay-Creator-Kit.txt';a.href=URL.createObjectURL(new Blob(['WHYPAY / CREATOR KIT\n\n'+rows.join('\n\n')],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-const postID=url=>{try{let u=new URL(url);if(u.protocol!=='https:'||! /^(www\.)?(x\.com|twitter\.com)$/.test(u.hostname))return '';return u.pathname.match(/^\/softagencyxyz\/status\/(\d{10,22})\/?$/i)?.[1]||''}catch{return ''}}
+$('downloadKit').onclick=()=>{let a=document.createElement('a');a.download='WhyPay-Creator-Kit.txt';a.href=URL.createObjectURL(new Blob([sheetText+'\nWHYPAY / CREATOR KIT\n\n'+rows.join('\n\n')],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('postLink').addEventListener('input',()=>{$('bad').textContent='';$('postLink').removeAttribute('aria-invalid')})
+$('postLink').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('unlock').click()}})
+$('postLink').setAttribute('aria-describedby','bad')
+const postID=url=>{try{let u=new URL(url);if(u.protocol!=='https:'||! /^(www\.)?(x\.com|twitter\.com)$/.test(u.hostname))return '';return u.pathname.match(/^\/(?:softagencyxyz|i|i\/web)\/status\/(\d{10,22})\/?$/i)?.[1]||''}catch{return ''}}
 const live=!!postID(LAUNCH_POST)
 function second(){
  $('first').hidden=true;$('second').hidden=false;entry.setAttribute('aria-labelledby','bonushead');$('stepName').textContent='OPTIONAL BONUS / 02 OF 02';$('progress2').style.background='var(--b)'
- if(!entry.open)entry.showModal();entry.scrollTop=0
+ if(!entry.open)entry.showModal();entry.scrollTop=0;whyEvent('bonus-view','Bonus screen shown')
 }
 if(!live){
  $('guide').textContent='Early access gift. Get the full kit before our launch post goes live.'
@@ -588,13 +632,13 @@ if(!live){
 function enter(){entry.close();if(live)write('whypay.seen.'+postID(LAUNCH_POST))}
 $('skip').onclick=()=>{whyEvent('skip-bonus','Skip bonus');enter()}
 $('unlock').onclick=()=>{
- if(live&&postID($('postLink').value.trim())!==postID(LAUNCH_POST)){$('bad').textContent='Paste the link to the Soft Agency post above.';return}
+ if(live&&postID($('postLink').value.trim())!==postID(LAUNCH_POST)){$('bad').textContent='Use Share → Copy link on the WhyPay post above.';$('postLink').setAttribute('aria-invalid','true');$('postLink').focus();whyEvent('link-error','Post link not accepted');return}
  full=true;if(live){write(bonus);whyEvent('copylink-bonus','Valid post link accepted')}enter();pack.showModal()
 }
 $('acceptFollow').onclick=()=>{if($('acceptFollow').hidden)return;followed=true;write(key);whyEvent('follow-confirmed','Self-reported follow');second()}
 entry.oncancel=e=>{if(!followed)e.preventDefault();else{whyEvent('skip-bonus','Skip bonus');enter()}}
 kitBtn.onclick=()=>full||!live?pack.showModal():second()
-if(!followed)entry.showModal()
+if(!followed){entry.showModal();whyEvent('follow-view','Follow screen shown')}
 else if(live&&!full&&!read('whypay.seen.'+postID(LAUNCH_POST)))second()
 const paths={'→':'M3 12H21M14 5L21 12L14 19','↗':'M5 19L19 5M6 5H19V18','↓':'M12 3V21M5 14L12 21L19 14','↑':'M12 21V3M5 10L12 3L19 10','←':'M21 12H3M10 5L3 12L10 19','✓':'M3 12L9 18L21 5','✎':'M4 20L5 15L17 3L21 7L9 19Z M14 6L18 10','×':'M5 5L19 19M19 5L5 19','✕':'M5 5L19 19M19 5L5 19'}
 function icons(n){
@@ -620,20 +664,22 @@ $('stage').insertAdjacentHTML('beforeend','<svg id="strand" viewBox="0 0 700 40"
 @media(prefers-reduced-motion:reduce){#entry #xFollow,#xFollow .symbol,#entry #acceptFollow{transition:none}}
 </style><script>
 document.getElementById('xFollow').addEventListener('click',()=>{
-const c=document.getElementById('acceptFollow');c.hidden=false;c.classList.add('ready');document.querySelector('#first .note').textContent='On the honor system. No sign-in here.';c.textContent='I’m following · Continue →'
+document.getElementById('first').classList.add('returning')
+const c=document.getElementById('acceptFollow');c.hidden=false;c.classList.add('ready');document.querySelector('#first .note').textContent='On the honor system. No sign-in here.';c.textContent='I’m following · Open WhyPay →'
 })
 </script><script>
-function whyEvent(path,title){
- try{
- const payload={path,title,event:true}
- if(window.goatcounter?.count) window.goatcounter.count(payload)
- else if(whyQueue.length<40) whyQueue.push(payload)
- }catch{}
-}
-const whyQueue=[]
 function flushWhy(){
  while(whyQueue.length){const evt=whyQueue.shift();try{window.goatcounter.count(evt)}catch{}}
 }
+let pendingReturn=''
+for(const [id,eventName] of [['xFollow','follow-return'],['postBtn','post-return']]){
+ document.getElementById(id)?.addEventListener('click',()=>{pendingReturn=eventName})
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&pendingReturn){whyEvent(pendingReturn,'Returned after X link');pendingReturn=''}
+})
+const kitPanel=document.getElementById('pack')
+new MutationObserver(()=>{if(kitPanel.open)whyEvent('kit-view','Toolkit opened')}).observe(kitPanel,{attributes:true,attributeFilter:['open']})
 for(const [id,path,title] of [
  ['xFollow','follow-click','Follow link from entry'],
  ['follow','follow-header','Follow link from header'],
@@ -642,4 +688,26 @@ for(const [id,path,title] of [
 ])document.getElementById(id)?.addEventListener('click',()=>whyEvent(path,title))
 </script>
 <script data-goatcounter="https://whypay.goatcounter.com/count" async onload="flushWhy()" src="https://gc.zgo.at/count.js"></script>
-</html>
+<style>
+#entry .sample{padding:10px 15px;background:#f4f3ee;border:1px solid #eae8df;border-radius:12px;font:14px/1.53 monospace;letter-spacing:-.03em}
+#entry .sample div{display:flex;align-items:center;justify-content:space-between}
+#entry .sample div:last-child{border-top:1px dashed #bdb9ac;margin-top:6px;padding-top:6px;font-size:18px}
+#entry .sample s{position:relative;text-decoration:none}
+#entry .sample s:after{content:'';position:absolute;inset:50% -3px auto;height:2px;background:#1843ea;transform-origin:left;animation:cross .23s ease-out .24s backwards}
+#entry .sample div:nth-child(2) s:after{animation-delay:.45s}
+#entry .sample div:nth-child(3) s:after{animation-delay:.66s}
+#entry .sample em{display:inline-block;animation:mark .35s ease .87s backwards}
+@keyframes cross{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#entry .fineprint{display:block;color:#656364;font-size:11px;letter-spacing:-.01em;line-height:1.35;margin-top:6px}
+#entry .peek hr{border:0;border-top:1px dashed #bdb9ac;margin:9px 0}
+#entry #first p{margin:12px 0;line-height:1.35}
+#entry #first .note{margin:10px 0 0}
+#entry #first.returning #xFollow{height:40px;font-size:14px;background:transparent;color:#131313;box-shadow:none;border-color:#ccc}
+#entry #first.returning .fineprint+P{display:none}
+#entry #postLink[aria-invalid=true]{border-color:#b52f20}
+#entry #postLink:focus{outline:2px solid #143aff;outline-offset:1px}
+#entry .inside{padding:20px 24px}
+@media(max-height:760px){#entry .scene{display:none}}
+@media(max-width:420px){#entry .inside{padding:18px}#entry .primary{font-size:14px}#entry .sample div:last-child{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#entry .sample em,#entry .sample s:after{animation:none}}
+</style></html>
